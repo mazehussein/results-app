@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>نظام إدارة النتائج</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <div></div>
+      <button id="themeBtn" class="btn btn-sm theme-btn" title="تبديل الوضع"><i class="bi bi-moon-stars-fill"></i></button>
+    </div>
+
+    <h1 class="text-center app-title"><i class="bi bi-mortarboard-fill"></i> نظام إدارة النتائج</h1>
+    <p class="text-center app-subtitle">أضف الطلاب ثم فعّل لجنة الرأفة</p>
+
+    <!-- عدادات -->
+    <div class="row g-3 mb-4 text-center">
+      <div class="col-4">
+        <div class="glass stat-box">
+          <i class="bi bi-people-fill"></i>
+          <div class="stat-number" id="totalCount">0</div>
+          <div class="stat-label">كل الطلاب</div>
+        </div>
+      </div>
+      <div class="col-4">
+        <div class="glass stat-box">
+          <i class="bi bi-check-circle-fill text-success"></i>
+          <div class="stat-number" id="passCount">0</div>
+          <div class="stat-label">ناجحون</div>
+        </div>
+      </div>
+      <div class="col-4">
+        <div class="glass stat-box">
+          <i class="bi bi-exclamation-triangle-fill text-warning"></i>
+          <div class="stat-number" id="mercyCount">0</div>
+          <div class="stat-label">متعثرون</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <div class="glass">
+          <div class="glass-header"><i class="bi bi-person-plus-fill"></i> بيانات الطالب</div>
+          <div class="p-3">
+            <div class="mb-3">
+              <label for="studentName" class="form-label">اسم الطالب</label>
+              <input type="text" id="studentName" class="form-control" placeholder="اكتب اسم الطالب">
+            </div>
+            <div class="mb-3">
+              <label for="grade1" class="form-label">درجة المادة الأولى</label>
+              <input type="number" id="grade1" class="form-control" placeholder="من 0 إلى 100">
+            </div>
+            <div class="mb-3">
+              <label for="grade2" class="form-label">درجة المادة الثانية</label>
+              <input type="number" id="grade2" class="form-control" placeholder="من 0 إلى 100">
+            </div>
+            <div class="mb-3">
+              <label for="grade3" class="form-label">درجة المادة الثالثة</label>
+              <input type="number" id="grade3" class="form-control" placeholder="من 0 إلى 100">
+            </div>
+            <div class="mb-3">
+              <label for="attendance" class="form-label">نسبة الحضور %</label>
+              <input type="number" id="attendance" class="form-control" placeholder="من 0 إلى 100">
+            </div>
+            <div class="d-grid gap-2">
+              <button id="addBtn" class="btn btn-add"><i class="bi bi-plus-circle"></i> إضافة طالب</button>
+              <button id="mercyBtn" class="btn btn-mercy"><i class="bi bi-heart-pulse-fill"></i> تفعيل لجنة الرأفة</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div id="errorBox"></div>
+
+        <div class="glass mb-4">
+          <div class="glass-header"><i class="bi bi-list-ul"></i> قائمة الطلاب</div>
+          <div class="p-3">
+            <div id="studentsBox"><p class="empty-text">لا يوجد طلاب بعد.</p></div>
+          </div>
+        </div>
+
+        <div class="glass">
+          <div class="glass-header"><i class="bi bi-clipboard-data-fill"></i> التقرير النهائي للجنة الرأفة</div>
+          <div class="p-3">
+            <div id="reportBox"><p class="empty-text">اضغط على "تفعيل لجنة الرأفة" لعرض التقرير.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
