@@ -1,0 +1,262 @@
+/* الألوان للوضع الفاتح والداكن */
+:root {
+  --bg1: #1f3a5f;
+  --bg2: #6a8fc7;
+  --card-bg: rgba(255, 255, 255, 0.82);
+  --card-border: rgba(255, 255, 255, 0.6);
+  --text: #1c2a3e;
+  --muted: #6b7686;
+  --accent: #3d6bd6;
+}
+
+[data-theme="dark"] {
+  --bg1: #0b1020;
+  --bg2: #2a2f5a;
+  --card-bg: rgba(30, 36, 66, 0.75);
+  --card-border: rgba(255, 255, 255, 0.12);
+  --text: #e8ecf7;
+  --muted: #98a2bd;
+  --accent: #7c9cff;
+}
+
+body {
+  background: linear-gradient(135deg, var(--bg1), var(--bg2));
+  background-attachment: fixed;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  transition: background 0.5s;
+}
+
+.app-title {
+  color: #fff;
+  font-weight: 700;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.app-subtitle {
+  color: #e3ebf8;
+  margin-bottom: 25px;
+}
+
+/* بطاقات زجاجية */
+.glass {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.glass:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3);
+}
+
+.glass-header {
+  padding: 14px 18px;
+  font-weight: bold;
+  font-size: 1.05rem;
+  border-bottom: 2px solid var(--accent);
+}
+
+.glass-header i {
+  color: var(--accent);
+  margin-left: 6px;
+}
+
+/* العدادات */
+.stat-box {
+  padding: 14px 6px;
+}
+
+.stat-box i {
+  font-size: 1.6rem;
+  color: var(--accent);
+}
+
+.stat-number {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* الحقول */
+.form-control {
+  border-radius: 10px;
+  padding: 10px 14px;
+  background-color: rgba(255, 255, 255, 0.9);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.form-control:focus {
+  transform: scale(1.02);
+  border-color: var(--accent);
+  box-shadow: 0 0 10px 3px rgba(61, 107, 214, 0.45);
+}
+
+.form-label {
+  font-weight: 600;
+}
+
+/* الأزرار */
+.btn {
+  border-radius: 12px;
+  padding: 11px;
+  font-weight: 600;
+  border: none;
+  transition: transform 0.15s, box-shadow 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+.btn-add {
+  background: linear-gradient(135deg, #3d6bd6, #5b8def);
+  color: #fff;
+}
+
+.btn-mercy {
+  background: linear-gradient(135deg, #ff9f1c, #ffbf47);
+  color: #3a2800;
+}
+
+.theme-btn {
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+/* صندوق الخطأ */
+#errorBox:empty {
+  display: none;
+}
+
+#errorBox {
+  background-color: #fff;
+  color: #d62828;
+  font-weight: bold;
+  border-right: 6px solid #d62828;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+}
+
+/* قائمة الطلاب */
+.student-item {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--card-border);
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.student-item:hover {
+  background-color: rgba(61, 107, 214, 0.12);
+  transform: translateX(-6px);
+}
+
+.student-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.avg-text {
+  font-weight: 700;
+}
+
+.progress {
+  height: 8px;
+  margin-top: 8px;
+  background-color: rgba(120, 130, 150, 0.25);
+}
+
+.progress-bar {
+  transition: width 0.8s;
+}
+
+/* شارات الحالة */
+.chip {
+  font-size: 0.8rem;
+  padding: 3px 10px;
+  border-radius: 20px;
+  color: #fff;
+}
+
+.chip-pass { background-color: #2e9e5b; }
+.chip-mercy { background-color: #f08c00; }
+.chip-fail { background-color: #d62828; }
+
+.empty-text {
+  color: var(--muted);
+  text-align: center;
+  margin: 0;
+}
+
+/* التقرير */
+.report-number {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.report-list li {
+  padding: 2px 0;
+}
+
+/* حركات */
+.fade-slide {
+  animation: fadeSlide 0.5s ease;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.shake {
+  animation: shake 0.4s;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(10px); }
+  60% { transform: translateX(-8px); }
+  80% { transform: translateX(8px); }
+}
+
+@media (max-width: 576px) {
+  .app-title {
+    font-size: 1.5rem;
+  }
+  .stat-number {
+    font-size: 1.5rem;
+  }
+}
+
+.app-footer {
+  color: #e3ebf8;
+  font-size: 0.9rem;
+}
